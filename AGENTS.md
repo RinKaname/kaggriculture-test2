@@ -285,3 +285,21 @@ kaggle competitions logs <EPISODE_ID> 0
 # Check leaderboard
 kaggle competitions leaderboard kaggriculture -s
 ```
+
+---
+
+## Migrated Jules Memories
+
+### Workflow & Preferences
+
+- Before making code changes, enter deep planning mode: ask clarifying questions to confirm assumptions and requirements (avoiding questions whose answers can be derived directly from the codebase). Create an execution plan only after requirements are clear; once approved, execute autonomously without asking for further confirmation unless blocked.
+
+### Build, Run & Test
+
+- The development environment requires the Kaggle environments package, which must be installed using pip install -U kaggle-environments.
+- Local agent simulations and testing are executed using a python script that utilizes the Kaggle environment (e.g., from kaggle_environments import make; env = make('kaggriculture', configuration={'episodeSteps': 720}); env.run(['agent1.py', 'agent2.py'])).
+- Agents in the project are implemented as standalone Python scripts (e.g., main.py, counter_agent.py) that contain an act(obs) function or are run directly by the Kaggle environment.
+
+### Architecture & Project Notes
+
+- The repository is for the 'kagriculture' Kaggle competition, a two-player farming simulator featuring dynamic market economics, hidden shed inventories, and concurrent turns.
